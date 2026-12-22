@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DapurRasa. — Asian Kitchen, Gelato & Tea Bar (72 Menu)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Ticker -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>72 MENU HARIAN · DAPURRASA KITCHEN</span>
+      <span>•</span>
+      <span>PAKAI KODE HEMAT10 (DISKON 10%) ATAU DAPUR5K</span>
+      <span>•</span>
+      <span>GRATIS ONGKIR RADIUS 3 KM MIN. RP 75.000</span>
+      <span>•</span>
+      <span>72 MENU HARIAN · DAPURRASA KITCHEN</span>
+      <span>•</span>
+      <span>PAKAI KODE HEMAT10 (DISKON 10%) ATAU DAPUR5K</span>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand-group">
+        <a href="#top" class="logo">DapurRasa<span>/72</span></a>
+        <span class="open-badge" id="storeStatus">Mengecek jam...</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#katalog">Katalog</a>
+        <a href="#filosofi">Filosofi</a>
+        <a href="#catatan">Catatan Dapur</a>
+        <a href="#lokasi">Lokasi</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="ghost-btn" id="openFavBtn">Favorit <span id="favCount">0</span></button>
+        <button class="ghost-btn" id="openHistoryBtn">Riwayat <span id="historyCount">0</span></button>
+        <button class="bag-btn" id="openBagBtn">Keranjang <strong id="bagCount">0</strong></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <span class="pill">Kitchen · Gelato · Tea Bar · Bundles</span>
+          <h1>Makan siang cepat yang tetap <em>punya karakter.</em></h1>
+          <p>
+            72 pilihan mangkuk nasi, mi kuah &amp; kering, dimsum, gelato artisan, serta minuman dingin—lengkap dengan filter diet, kode promo, dan riwayat pesanan.
+          </p>
+          <div class="hero-actions">
+            <a href="#katalog" class="btn-solid">Jelajahi 72 Menu</a>
+            <a href="#lokasi" class="btn-line">Paket Acara</a>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img id="heroPhoto" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=1000&q=80" alt="Signature bowl DapurRasa" />
+          <div class="media-caption">
+            <span>Signature Bowl</span>
+            <strong>Charred Miso Chicken · Rp 38.000</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog Menu -->
+    <section class="section" id="katalog">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="mono-label">01 / KATALOG LENGKAP (<span id="totalMenuLabel">72</span> ITEM)</span>
+            <h2>Pilih Sajian Kamu</h2>
+          </div>
+          <div class="toolbar-right">
+            <input type="text" id="searchMenu" class="search-input" placeholder="Cari menu, bahan, atau rasa..." />
+            <select id="sortMenu" class="select-input" aria-label="Urutkan menu">
+              <option value="default">Urutan: Rekomendasi</option>
+              <option value="price-asc">Harga: Terendah</option>
+              <option value="price-desc">Harga: Tertinggi</option>
+              <option value="spicy">Level Pedas Tertinggi</option>
+              <option value="cal-asc">Kalori: Terendah</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-bar" id="filterBar">
+            <button class="chip active" data-cat="Semua">Semua</button>
+            <button class="chip" data-cat="Rice Bowl">Rice Bowl</button>
+            <button class="chip" data-cat="Noodles">Noodles</button>
+            <button class="chip" data-cat="Dimsum & Bites">Dimsum &amp; Bites</button>
+            <button class="chip" data-cat="Gelato">Gelato</button>
+            <button class="chip" data-cat="Tea Bar">Tea Bar</button>
+            <button class="chip" data-cat="Bundles">Bundles</button>
+          </div>
+          <div class="check-group">
+            <label class="toggle-check"><input type="checkbox" id="onlySpicy" /><span>Pedas</span></label>
+            <label class="toggle-check"><input type="checkbox" id="onlyVeg" /><span>Plant-based / Veg</span></label>
+          </div>
+        </div>
+
+        <div class="result-bar">
+          <span id="resultCount">Menampilkan 0 menu</span>
+          <button type="button" class="link-reset" id="resetFilters">Reset filter</button>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="load-more-wrap">
+          <button type="button" class="btn-line" id="loadMoreBtn">Muat Lebih Banyak</button>
+          <button type="button" class="btn-solid" id="showAllBtn">Tampilkan Semua (72)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filosofi -->
+    <section class="band" id="filosofi">
+      <div class="container band-grid">
+        <div class="band-photo">
+          <img id="bandPhoto" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1000&q=80" alt="Filosofi dapur DapurRasa" />
+        </div>
+        <div class="band-text">
+          <span class="mono-label">02 / FILOSOFI</span>
+          <h2>Bumbu tajam yang seimbang, porsi yang jujur.</h2>
+          <p>
+            Kaldu, minyak cabai, dan sirup teh kami olah sendiri dalam batch terukur. Kamu bisa cek estimasi kalori, opsi nabati, dan langsung menghitung diskon sebelum checkout.
+          </p>
+          <div class="metric-row">
+            <div class="metric"><strong>72</strong><span>Varian menu aktif</span></div>
+            <div class="metric"><strong>6</strong><span>Kategori sajian</span></div>
+            <div class="metric"><strong>15 mnt</strong><span>Rata-rata siap antar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catatan Dapur -->
+    <section class="section" id="catatan">
+      <div class="container">
+        <div class="section-top">
+          <div>
+            <span class="mono-label">03 / JURNAL &amp; RESEP</span>
+            <h2>Catatan dari Dapur</h2>
+          </div>
+        </div>
+        <div class="posts-grid" id="postsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Lokasi -->
+    <section class="contact-band" id="lokasi">
+      <div class="container contact-box">
+        <div>
+          <span class="mono-label light">04 / KUNJUNGI &amp; PESAN</span>
+          <h2>DapurRasa Kebumen</h2>
+          <p>Jl. Kusuma No. 19, Kebumen · Buka 10.00 – 21.30 WIB</p>
+          <p class="muted-light">Tersedia paket rapat kantor, konsumsi seminar, dan dessert box.</p>
+        </div>
+        <a id="directWaLink" href="https://wa.me/6281234567890?text=Halo%20DapurRasa%2C%20saya%20ingin%20bertanya%20menu%20%26%20catering." target="_blank" class="btn-accent">
+          Chat WhatsApp →
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <span>DapurRasa. — Modern Asian Kitchen &amp; Gelato</span>
+      <span>© 2026</span>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="bagDrawer">
+    <div class="drawer-top">
+      <h3>Keranjang Pesanan</h3>
+      <button id="closeBagBtn" class="x-btn">✕</button>
+    </div>
+
+    <div class="order-mode-bar">
+      <button type="button" class="mode-btn active" data-mode="Delivery">Delivery</button>
+      <button type="button" class="mode-btn" data-mode="Take Away">Take Away</button>
+      <button type="button" class="mode-btn" data-mode="Dine-In">Dine-In</button>
+    </div>
+
+    <div class="drawer-list" id="bagList"></div>
+
+    <div class="drawer-bottom">
+      <div class="promo-row">
+        <input type="text" id="promoInput" placeholder="Kode promo (HEMAT10 / DAPUR5K)" />
+        <button type="button" id="applyPromoBtn" class="btn-small">Pakai</button>
+      </div>
+      <input type="text" id="buyerNote" placeholder="Nama / catatan (mis. pedas sedang, meja 4)" />
+      <div class="sum-row"><span>Subtotal</span><span id="bagSub">Rp 0</span></div>
+      <div class="sum-row"><span>Diskon Promo</span><span id="bagDisc">-Rp 0</span></div>
+      <div class="sum-row"><span>Layanan (5%)</span><span id="bagFee">Rp 0</span></div>
+      <div class="sum-row total"><strong>Total</strong><strong id="bagTotal">Rp 0</strong></div>
+      <button id="waCheckoutBtn" class="btn-solid full">Kirim Pesanan ke WhatsApp</button>
+      <div class="drawer-sub-actions">
+        <button id="copyReceiptBtn" type="button" class="btn-clear">Salin Struk</button>
+        <button id="downloadReceiptBtn" type="button" class="btn-clear">Unduh .TXT</button>
+        <button id="clearBagBtn" type="button" class="btn-clear">Kosongkan</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- History Modal -->
+  <div class="modal-bg" id="historyModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span class="mono-label">RIWAYAT PESANAN LOKAL</span>
+        <button id="closeHistoryBtn" class="x-btn">✕</button>
+      </div>
+      <div class="modal-pad" id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- Menu Detail Modal -->
+  <div class="modal-bg" id="detailModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span id="dCat" class="mono-label"></span>
+        <button id="closeDetailBtn" class="x-btn">✕</button>
+      </div>
+      <img id="dImg" alt="" />
+      <div class="modal-pad">
+        <h2 id="dTitle"></h2>
+        <p id="dDesc" class="modal-desc"></p>
+        <div class="spec-grid">
+          <div><span>Harga</span><strong id="dPrice"></strong></div>
+          <div><span>Kalori</span><strong id="dCal"></strong></div>
+          <div><span>Level Pedas</span><strong id="dSpicy"></strong></div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-solid" id="dAddBtn">+ Tambah ke Keranjang</button>
+          <button type="button" class="btn-line" id="dFavBtn">Simpan Favorit</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Modal -->
+  <div class="modal-bg" id="postModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span id="postDate" class="mono-label"></span>
+        <button id="closePostBtn" class="x-btn">✕</button>
+      </div>
+      <div class="modal-pad">
+        <h2 id="postTitle"></h2>
+        <img id="postImg" alt="" class="post-modal-img" />
+        <div id="postBody" class="modal-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
